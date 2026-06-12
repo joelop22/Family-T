@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitality | Premium Nutraceuticals</title>
+    <meta name="description" content="Elevate your health with our premium, science-backed nutritional supplements.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo" id="home-link">
+            <img src="assets/images/Gemini_Generated_Image_dadfwzdadfwzdadf-Photoroom.png" alt="Logo" class="logo-img">
+            <span>VITALITY</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#shop" onclick="renderProducts('all')">All Products</a></li>
+            <li><a href="#shop" onclick="renderProducts('vitamins')">Vitamins</a></li>
+            <li><a href="#shop" onclick="renderProducts('proteins')">Proteins</a></li>
+            <li><a href="#shop" onclick="renderProducts('wellness')">Wellness</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-btn" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button class="nav-btn" id="open-cart" aria-label="Cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cart-badge">0</span>
+            </button>
+            <button class="nav-btn" id="account-btn" aria-label="Profile">
+                <i class="fa-solid fa-user"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search supplements, vitamins...">
+            <button class="close-search" id="close-search"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-accent"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Science-Backed Nutrition</span>
+            <h1>Fuel Your <br>Body Right.</h1>
+            <p>Discover our premium range of nutraceuticals designed to elevate your energy, immunity, and overall
+                well-being. Formulated with clinically proven ingredients.</p>
+            <div class="hero-btns">
+                <button class="cta-btn" id="explore-btn">Shop Now</button>
+            </div>
+
+            <div class="hero-badges">
+                <div class="badge"><i class="fa-solid fa-flask"></i> Lab Tested</div>
+                <div class="badge"><i class="fa-solid fa-leaf"></i> 100% Organic</div>
+                <div class="badge"><i class="fa-solid fa-heart-pulse"></i> Clinically Proven</div>
+            </div>
+        </div>
+        <div class="hero-image-composite">
+            <!-- Using Unsplash for premium placeholder -->
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=1000"
+                alt="Premium Supplements" class="hero-item main-showcase">
+            <!-- Floating element -->
+            <div class="floating-card">
+                <i class="fa-solid fa-star"></i>
+                <span>4.9/5 from 10k+ Customers</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="products-section" id="shop">
+        <div class="section-header">
+            <div>
+                <h2>Featured Supplements</h2>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Pure ingredients for peak performance.</p>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="vitamins">Vitamins</button>
+                <button class="filter-btn" data-category="proteins">Proteins</button>
+                <button class="filter-btn" data-category="wellness">Wellness</button>
+            </div>
+        </div>
+        <div class="product-grid" id="product-container">
+            <!-- Products will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-modal" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Cart items will be injected by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="go-to-checkout">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-content">
+                <!-- Data will be injected here -->
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="specs">Ingredients</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+            </div>
+            <div id="tab-content" class="tab-content">
+                <!-- Tab data will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal" style="max-width: 600px;">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div id="checkout-form-container">
+                <h2 style="margin-bottom: 2rem;">Secure Checkout</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping Address</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" id="shipping-address" placeholder="123 Street, City, State" required
+                                style="flex: 1;">
+                            <button type="button" class="nav-btn" id="detect-location" title="Detect Location"
+                                style="background: var(--bg-mid); border-radius: 12px; width: 50px;">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="payment-options">
+                        <label>Payment Method</label>
+                        <div class="payment-grid">
+                            <label class="payment-card active">
+                                <input type="radio" name="payment" value="gpay" checked>
+                                <span>GPay</span>
+                            </label>
+                            <label class="payment-card">
+                                <input type="radio" name="payment" value="card">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span>Card</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="checkout-btn" style="margin-top: 1rem;">Complete Purchase</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal" style="max-width: 450px; text-align: center;">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p style="color: var(--text-secondary); margin: 1rem 0 2rem;">Thank you for prioritizing your health. Your
+                order
+                #VIT-8829 is being processed.</p>
+            <button class="checkout-btn" id="close-success">Done</button>
+        </div>
+    </div>
+
+    <!-- Login/Sign Up Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal" style="max-width: 450px;">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+
+            <!-- Login Form -->
+            <div id="login-section">
+                <h2 style="margin-bottom: 2rem; text-align: center;">Welcome Back</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter Password" required>
+                    </div>
+                    <button type="submit" class="checkout-btn">Login</button>
+                </form>
+                <div style="margin-top: 2rem; text-align: center; font-size: 0.9rem;">
+                    <p>New to Vitality? <a href="#" id="show-signup"
+                            style="color: var(--primary); font-weight: 600;">Join Now</a></p>
+                </div>
+            </div>
+
+            <!-- Sign Up Form (Hidden by default) -->
+            <div id="signup-section" style="display: none;">
+                <h2 style="margin-bottom: 2rem; text-align: center;">Create Account</h2>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create Password" required>
+                    </div>
+                    <button type="submit" class="checkout-btn">Create Account</button>
+                </form>
+                <div style="margin-top: 2rem; text-align: center; font-size: 0.9rem;">
+                    <p>Already a member? <a href="#" id="show-login"
+                            style="color: var(--primary); font-weight: 600;">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
