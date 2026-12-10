@@ -773,3 +773,5 @@ nav.scrolled {
 #product-modal .tab-btn.active{color:#ab1c1c;border-bottom-color:#d72323;font-weight:600}
 #product-modal .tab-content{padding:14px 0 0;font-size:14px;color:#666;line-height:1.5}
 @media(max-width:700px){#product-modal .modal{padding:16px;max-width:420px;border-radius:18px}.detail-grid{grid-template-columns:minmax(0,1fr);gap:14px}.detail-image{height:clamp(160px,28dvh,240px)}.detail-info{padding:0}.detail-info h2{font-size:25px}.detail-price{font-size:26px}.detail-description{margin-bottom:12px}.detail-review{margin-bottom:10px}#product-modal .modal-tabs{margin-top:12px}}
+
+.hero{position:relative}.uploaded-hero{overflow:hidden}.uploaded-hero img{width:100%;height:100%;object-fit:contain}.hero-controls{position:absolute;bottom:8px;right:12px;display:flex;gap:6px;z-index:2}.hero-controls button{border:1px solid #ffffff80;border-radius:20px;background:#ffffff22;color:white;padding:5px 12px;cursor:pointer}@media(max-width:700px){.hero:has(.uploaded-hero){padding-bottom:35px}.uploaded-hero{height:220px}}
