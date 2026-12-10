@@ -5,7 +5,7 @@ const products = [
         name: "Premium Whey Protein Isolate",
         category: "proteins",
         price: 4999,
-        image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=400",
+        image: "assets/product-1.svg",
         rating: 4.8,
         description: "100% pure whey protein isolate for rapid muscle recovery. 25g protein per scoop with zero added sugar.",
         specs: {
@@ -24,7 +24,7 @@ const products = [
         name: "Advanced Multivitamin Complex",
         category: "vitamins",
         price: 1299,
-        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=400",
+        image: "assets/product-2.svg",
         rating: 4.9,
         description: "A comprehensive daily multivitamin designed to bridge the nutrient gap and boost your immune system.",
         specs: {
@@ -42,7 +42,7 @@ const products = [
         name: "Omega-3 Fish Oil Extract",
         category: "wellness",
         price: 1499,
-        image: "https://images.unsplash.com/photo-1550572017-edb94569ce0f?auto=format&fit=crop&q=80&w=400",
+        image: "assets/product-3.svg",
         rating: 4.7,
         description: "Triple-strength Omega-3 extracted from deep ocean fish for cardiovascular health and brain support.",
         specs: {
@@ -60,7 +60,7 @@ const products = [
         name: "Vegan Plant Protein",
         category: "proteins",
         price: 3899,
-        image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=400",
+        image: "assets/product-4.svg",
         rating: 4.6,
         description: "A blend of pea, brown rice, and quinoa protein. Perfectly formulated for the vegan athlete.",
         specs: {
@@ -78,7 +78,7 @@ const products = [
         name: "Vitamin C + Zinc Gummies",
         category: "vitamins",
         price: 899,
-        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=400",
+        image: "assets/product-5.svg",
         rating: 4.8,
         description: "Delicious orange-flavored gummies packed with immune-boosting Vitamin C and Zinc.",
         specs: {
@@ -96,7 +96,7 @@ const products = [
         name: "Ashwagandha KSM-66",
         category: "wellness",
         price: 1199,
-        image: "https://images.unsplash.com/photo-1550572017-edb94569ce0f?auto=format&fit=crop&q=80&w=400",
+        image: "assets/product-6.svg",
         rating: 4.9,
         description: "Clinically proven Ashwagandha extract to reduce stress, improve sleep, and enhance vitality.",
         specs: {
