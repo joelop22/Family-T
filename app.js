@@ -1,118 +1,8 @@
 // Product Database - Nutraceuticals
-const products = [
-    {
-        id: 1,
-        name: "Premium Whey Protein Isolate",
-        category: "proteins",
-        price: 4999,
-        image: "assets/product-1.svg",
-        rating: 4.8,
-        description: "100% pure whey protein isolate for rapid muscle recovery. 25g protein per scoop with zero added sugar.",
-        specs: {
-            "Protein": "25g per serving",
-            "BCAAs": "5.5g",
-            "Servings": "30 scoops",
-            "Flavor": "Double Rich Chocolate"
-        },
-        reviews: [
-            { user: "Rahul S.", rating: 5, comment: "Mixes perfectly. The taste is amazing and no bloating!" },
-            { user: "Priya M.", rating: 4, comment: "Great protein, but the tub is a bit too large to store." }
-        ]
-    },
-    {
-        id: 2,
-        name: "Advanced Multivitamin Complex",
-        category: "vitamins",
-        price: 1299,
-        image: "assets/product-2.svg",
-        rating: 4.9,
-        description: "A comprehensive daily multivitamin designed to bridge the nutrient gap and boost your immune system.",
-        specs: {
-            "Vitamins": "A, C, D3, E, K, B-Complex",
-            "Minerals": "Zinc, Magnesium, Iron",
-            "Form": "Vegan Capsules",
-            "Quantity": "60 Capsules"
-        },
-        reviews: [
-            { user: "Amit K.", rating: 5, comment: "Felt a noticeable increase in my energy levels throughout the day." }
-        ]
-    },
-    {
-        id: 3,
-        name: "Omega-3 Fish Oil Extract",
-        category: "wellness",
-        price: 1499,
-        image: "assets/product-3.svg",
-        rating: 4.7,
-        description: "Triple-strength Omega-3 extracted from deep ocean fish for cardiovascular health and brain support.",
-        specs: {
-            "EPA": "600mg",
-            "DHA": "400mg",
-            "Purity": "Mercury-Free, Molecularly Distilled",
-            "Quantity": "90 Softgels"
-        },
-        reviews: [
-            { user: "Sanjana V.", rating: 5, comment: "No fishy burps at all. Very high quality product." }
-        ]
-    },
-    {
-        id: 4,
-        name: "Vegan Plant Protein",
-        category: "proteins",
-        price: 3899,
-        image: "assets/product-4.svg",
-        rating: 4.6,
-        description: "A blend of pea, brown rice, and quinoa protein. Perfectly formulated for the vegan athlete.",
-        specs: {
-            "Protein": "22g per serving",
-            "Source": "Pea & Rice Blend",
-            "Digestibility": "Contains Digestive Enzymes",
-            "Flavor": "Vanilla Bean"
-        },
-        reviews: [
-            { user: "Rajesh M.", rating: 4, comment: "Good taste for a plant protein. Blends well in smoothies." }
-        ]
-    },
-    {
-        id: 5,
-        name: "Vitamin C + Zinc Gummies",
-        category: "vitamins",
-        price: 899,
-        image: "assets/product-5.svg",
-        rating: 4.8,
-        description: "Delicious orange-flavored gummies packed with immune-boosting Vitamin C and Zinc.",
-        specs: {
-            "Vitamin C": "250mg",
-            "Zinc": "10mg",
-            "Sugar": "Low Sugar Formula",
-            "Quantity": "60 Gummies"
-        },
-        reviews: [
-            { user: "Neha G.", rating: 5, comment: "My kids love them, and I take them too. Very tasty!" }
-        ]
-    },
-    {
-        id: 6,
-        name: "Ashwagandha KSM-66",
-        category: "wellness",
-        price: 1199,
-        image: "assets/product-6.svg",
-        rating: 4.9,
-        description: "Clinically proven Ashwagandha extract to reduce stress, improve sleep, and enhance vitality.",
-        specs: {
-            "Extract": "500mg KSM-66",
-            "Withanolides": "5%",
-            "Benefits": "Stress Relief, Sleep Support",
-            "Quantity": "60 Veg Capsules"
-        },
-        reviews: [
-            { user: "Vikram P.", rating: 5, comment: "Really helped me manage my anxiety levels naturally." }
-        ]
-    }
-];
+const products = [];
 
 // State Management
-let cart = JSON.parse(localStorage.getItem('vitality_cart')) || [];
+let cart = []; try { cart = JSON.parse(localStorage.getItem('store_cart_v2')) || []; } catch {}
 
 // DOM Elements
 const productContainer = document.getElementById('product-container');
@@ -124,9 +14,8 @@ const filters = document.querySelectorAll('.filter-btn');
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    renderProducts('all');
-    updateCartUI();
     setupEventListeners();
+    loadCatalogue();
 });
 
 // Setup Event Listeners
@@ -362,7 +251,7 @@ function createProductCard(product, index) {
         <div class="product-info">
             <div style="display: flex; align-items: center; gap: 0.5rem; color: #ffb800; font-size: 0.9rem; margin-bottom: 0.5rem;">
                 <i class="fa-solid fa-star"></i>
-                <span style="color: var(--text-secondary); font-weight: 600;">${product.rating}</span>
+                <span style="color: var(--text-secondary); font-weight: 600;">No reviews</span>
             </div>
             <h3>${product.name}</h3>
             <p>${product.description.substring(0, 70)}...</p>
@@ -383,7 +272,9 @@ window.addToCart = (id, event) => {
     if (event) event.stopPropagation();
     
     const product = products.find(p => p.id === id);
+    if (!product || product.stock <= 0) return alert('Out of stock');
     const cartItem = cart.find(item => item.id === id);
+    if (cartItem && cartItem.quantity >= product.stock) return alert('Stock limit reached');
 
     if (cartItem) {
         cartItem.quantity++;
@@ -445,6 +336,7 @@ function updateCartUI() {
 window.changeQty = (id, delta) => {
     const item = cart.find(i => i.id === id);
     if (item) {
+        if(delta>0 && item.quantity >= (products.find(p=>p.id===id)?.stock||0)) return;
         item.quantity += delta;
         if (item.quantity <= 0) {
             cart = cart.filter(i => i.id !== id);
@@ -461,7 +353,7 @@ window.removeFromCart = (id) => {
 };
 
 function updateLocalStorage() {
-    localStorage.setItem('vitality_cart', JSON.stringify(cart));
+    localStorage.setItem('store_cart_v2', JSON.stringify(cart));
 }
 
 // Product Details Modal
@@ -485,7 +377,7 @@ function openProductModal(id) {
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star-half-stroke"></i>
-                    <span style="margin-left: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;">${product.rating} (Verified Purchase)</span>
+                    <span style="margin-left: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;">No verified reviews yet</span>
                 </div>
                 <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.7;">${product.description}</p>
                 <div style="font-size: 2.2rem; font-weight: 800; margin-bottom: 2rem; color: var(--primary-dark);">${formatPriceDisplay(product.price)}</div>
@@ -528,7 +420,11 @@ function renderTabContent(tab) {
                 </div>
             `;
         });
+        if(!currentProduct.reviews.length) reviewsHtml += '<p>No reviews yet.</p>';
         reviewsHtml += '</div>';
         container.innerHTML = reviewsHtml || '<p style="margin-top: 1rem; color: var(--text-secondary);">No reviews yet.</p>';
     }
 }
+
+function escapeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadCatalogue(){try{const r=await fetch('https://dphbyjgibwxdycwmndke.supabase.co/rest/v1/store_products?select=*&active=eq.true&order=id',{headers:{apikey:'sb_publishable__qfqM6IVkC9usSa7tuCVeQ_cuGd-MV1'}});if(!r.ok)throw Error('Catalogue unavailable');const rows=await r.json();products.splice(0,products.length,...rows.map(p=>({id:Number(p.id),name:escapeText(p.name),category:escapeText(p.category),description:escapeText(p.description),image:/^https:\/\//i.test(p.image||'')||/^assets\/[\w.-]+$/.test(p.image||'')?escapeText(p.image):'assets/product-1.svg',price:Math.round(Number(p.price)*100),stock:p.stock,specs:{},reviews:[]})));cart=cart.flatMap(i=>{const p=products.find(p=>p.id===i.id);return p&&p.stock>0?[{...p,quantity:Math.min(p.stock,Math.max(1,Number(i.quantity)||1))}]:[]});updateLocalStorage();renderProducts('all');updateCartUI()}catch(e){productContainer.textContent='Catalogue temporarily unavailable. Please refresh.'}}
