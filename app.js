@@ -250,8 +250,7 @@ function createProductCard(product, index) {
         </div>
         <div class="product-info">
             <div style="display: flex; align-items: center; gap: 0.5rem; color: #ffb800; font-size: 0.9rem; margin-bottom: 0.5rem;">
-                <i class="fa-solid fa-star"></i>
-                <span style="color: var(--text-secondary); font-weight: 600;">No reviews</span>
+                <span style="color: var(--text-secondary); font-weight: 500;">No reviews</span>
             </div>
             <h3>${product.name}</h3>
             <p>${product.description.substring(0, 70)}...</p>
@@ -364,24 +363,15 @@ function openProductModal(id) {
     const content = document.getElementById('modal-content');
 
     content.innerHTML = `
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
-            <div style="background: var(--bg-main); border-radius: 20px; padding: 2rem; display: flex; justify-content: center;">
-                <img src="${product.image}" alt="${product.name}" style="max-width: 100%; border-radius: 16px;">
-            </div>
-            <div>
-                <span style="text-transform: uppercase; color: var(--primary); font-weight: 700; font-size: 0.85rem; letter-spacing: 2px;">${product.category}</span>
-                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--primary-dark);">${product.name}</h2>
-                <div style="display: flex; align-items: center; gap: 0.5rem; color: #ffb800; font-size: 1.1rem; margin-bottom: 1.5rem;">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star-half-stroke"></i>
-                    <span style="margin-left: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;">No verified reviews yet</span>
-                </div>
-                <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.7;">${product.description}</p>
-                <div style="font-size: 2.2rem; font-weight: 800; margin-bottom: 2rem; color: var(--primary-dark);">${formatPriceDisplay(product.price)}</div>
-                <button class="checkout-btn" onclick="addToCart(${product.id}); document.getElementById('product-modal').classList.remove('active');">Add to Cart</button>
+        <div class="detail-grid">
+            <div class="detail-image"><img src="${product.image}" alt="${product.name}"></div>
+            <div class="detail-info">
+                <span class="detail-category">${product.category}</span>
+                <h2>${product.name}</h2>
+                <p class="detail-review">No verified reviews yet</p>
+                <p class="detail-description">${product.description}</p>
+                <div class="detail-price">${formatPriceDisplay(product.price)}</div>
+                <button class="checkout-btn detail-cart" ${product.stock>0?'':'disabled'} onclick="addToCart(${product.id}); document.getElementById('product-modal').classList.remove('active');">${product.stock>0?'Add to Cart':'Out of stock'}</button>
             </div>
         </div>
     `;
@@ -399,6 +389,7 @@ function renderTabContent(tab) {
     if (!currentProduct) return;
 
     if (tab === 'specs') {
+        if (!Object.keys(currentProduct.specs||{}).length) {container.textContent='Ingredient information is not available yet.';return;}
         let specsHtml = '<table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">';
         for (const [key, value] of Object.entries(currentProduct.specs)) {
             specsHtml += `<tr style="border-bottom: 1px solid var(--border);"><td style="padding: 1rem 0; font-weight: 600; width: 30%; color: var(--text-secondary);">${key}</td><td style="padding: 1rem 0;">${value}</td></tr>`;
