@@ -1,3 +1,4 @@
+let savedProducts=new Set();try{savedProducts=new Set(JSON.parse(localStorage.getItem('wb_wishlist')||'[]'))}catch{}function decodeText(s){const e=document.createElement('textarea');e.innerHTML=s;return e.value}
 // Product Database - Nutraceuticals
 const products = [];
 
@@ -63,16 +64,9 @@ function setupEventListeners() {
         });
     });
 
-    // Form Submission
-    document.getElementById('checkout-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        document.getElementById('checkout-modal').classList.remove('active');
-        document.getElementById('success-modal').classList.add('active');
-        cart = [];
-        updateLocalStorage();
-        updateCartUI();
-    });
-
+    const form=document.getElementById('checkout-form'); const review=document.getElementById('enquiry-review'); const date=form.elements.date;const now=new Date();date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    form.addEventListener('input',()=>{review.hidden=true;review.replaceChildren()});
+    form.addEventListener('submit',e=>{e.preventDefault();if(!cart.length)return alert('Your cart is empty');const f=Object.fromEntries(new FormData(form));if(!/^(?:\+?91)?[6-9]\d{9}$/.test(f.phone.replace(/[^\d+]/g,'')))return alert('Enter a valid Indian mobile number');if(f.date<date.min)return alert('Choose a current or future date');const ref='WB-'+crypto.randomUUID().slice(0,8).toUpperCase();const message=['Family Treasures Wellbeing enquiry','Reference: '+ref,'Name: '+f.customer,'Phone: '+f.phone,'For: '+f.purpose,'Fulfilment: '+f.fulfilment,'Area: '+f.area,'Needed by: '+f.date,'Items:',...cart.map(p=>p.quantity+' × '+decodeText(p.name)+' (ID '+p.id+')'),'Notes: '+f.notes,'Please confirm prices, availability and delivery.'].join('\n');const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0';pre.textContent=message;const link=document.createElement('a');link.className='checkout-btn';link.style.display='block';link.style.textAlign='center';link.href='https://wa.me/919633391222?text='+encodeURIComponent(message);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Continue on WhatsApp';const note=document.createElement('p');note.textContent='Nothing is sent until you send the message in WhatsApp. Your basket is retained.';review.replaceChildren(pre,link,note);review.hidden=false;review.scrollIntoView({block:'nearest'});});
     document.getElementById('close-success').addEventListener('click', () => {
         document.getElementById('success-modal').classList.remove('active');
         cartSidebar.classList.remove('active');
@@ -231,7 +225,7 @@ function formatPriceDisplay(price) {
 // Render Products
 function renderProducts(category) {
     productContainer.innerHTML = '';
-    const filtered = category === 'all' 
+    const filtered = category === 'saved' ? products.filter(p=>savedProducts.has(p.id)) : category === 'all' 
         ? products 
         : products.filter(p => p.category === category);
 
@@ -262,7 +256,7 @@ function createProductCard(product, index) {
             </div>
         </div>
     `;
-    card.onclick = () => openProductModal(product.id);
+    const save=document.createElement('button');save.type='button';save.className='filter-btn';save.textContent=savedProducts.has(product.id)?'♥ Saved':'♡ Save';save.onclick=e=>{e.stopPropagation();if(savedProducts.has(product.id))savedProducts.delete(product.id);else savedProducts.add(product.id);localStorage.setItem('wb_wishlist',JSON.stringify([...savedProducts]));save.textContent=savedProducts.has(product.id)?'♥ Saved':'♡ Save';if(document.querySelector('[data-category="saved"]').classList.contains('active'))renderProducts('saved')};card.querySelector('.product-info').append(save);card.onclick = () => {history.replaceState(null,'','#product-'+product.id);openProductModal(product.id)};
     productContainer.appendChild(card);
 }
 
@@ -364,7 +358,7 @@ function openProductModal(id) {
 
     content.innerHTML = `
         <div class="detail-grid">
-            <div class="detail-image"><img src="${product.image}" alt="${product.name}"></div>
+            <div class="detail-image"><img src="${product.image}" alt="${product.name}">${(product.extraImages||[]).map(x=>`<img loading="lazy" src="${x}" alt="Additional product image" style="max-width:100%;margin-top:8px">`).join("")}</div>
             <div class="detail-info">
                 <span class="detail-category">${product.category}</span>
                 <h2>${product.name}</h2>
@@ -418,4 +412,4 @@ function renderTabContent(tab) {
 }
 
 function escapeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function loadCatalogue(){try{const r=await fetch('https://dphbyjgibwxdycwmndke.supabase.co/rest/v1/store_products?select=*&active=eq.true&order=id',{headers:{apikey:'sb_publishable__qfqM6IVkC9usSa7tuCVeQ_cuGd-MV1'}});if(!r.ok)throw Error('Catalogue unavailable');const rows=await r.json();products.splice(0,products.length,...rows.map(p=>({id:Number(p.id),name:escapeText(p.name),category:escapeText(p.category),description:escapeText(p.description),image:/^https:\/\//i.test(p.image||'')||/^assets\/[\w.-]+$/.test(p.image||'')?escapeText(p.image):'assets/product-1.svg',price:Math.round(Number(p.price)*100),stock:p.stock,specs:{},reviews:[]})));cart=cart.flatMap(i=>{const p=products.find(p=>p.id===i.id);return p&&p.stock>0?[{...p,quantity:Math.min(p.stock,Math.max(1,Number(i.quantity)||1))}]:[]});updateLocalStorage();renderProducts('all');updateCartUI()}catch(e){productContainer.textContent='Catalogue temporarily unavailable. Please refresh.'}}
+async function loadCatalogue(){try{const r=await fetch('https://dphbyjgibwxdycwmndke.supabase.co/rest/v1/store_products?select=*&active=eq.true&order=id',{headers:{apikey:'sb_publishable__qfqM6IVkC9usSa7tuCVeQ_cuGd-MV1'}});if(!r.ok)throw Error('Catalogue unavailable');const rows=await r.json();products.splice(0,products.length,...rows.map(p=>({id:Number(p.id),name:escapeText(p.name),category:escapeText(p.category),description:escapeText(p.description),image:/^https:\/\//i.test(p.image||'')||/^assets\/[\w.-]+$/.test(p.image||'')?escapeText(p.image):'assets/product-1.svg',price:Math.round(Number(p.price)*100),stock:p.stock,specs:Object.fromEntries([['Ingredients',p.ingredients],['Directions',p.instructions],['Warnings',p.warnings]].filter(x=>x[1]).map(([k,v])=>[k,escapeText(v)])),extraImages:(p.extra_images||[]).filter(x=>typeof x==='string'&&/^https:\/\//i.test(x)).map(escapeText),reviews:[]})));cart=cart.flatMap(i=>{const p=products.find(p=>p.id===i.id);return p&&p.stock>0?[{...p,quantity:Math.min(p.stock,Math.max(1,Number(i.quantity)||1))}]:[]});updateLocalStorage();renderProducts('all');updateCartUI();const match=location.hash.match(/^#product-(\d+)$/);if(match&&products.some(p=>p.id===Number(match[1])))openProductModal(Number(match[1]))}catch(e){productContainer.textContent='Catalogue temporarily unavailable. Please refresh.'}}
